@@ -1,22 +1,23 @@
 # Dewashish Lambore — portfolio
 
-My personal site: a calm, single-column portfolio showing what I've built, how I work, and where I'm headed. *From India, for the world.*
+My personal site is a 3D extension board. Each plug is a section. *From India, for the world.*
 
 ## What's inside
 
-- **Home**: hero with a live "Now" card, featured projects (list or card view), experience, how I work, recognition and a live GitHub contribution graph.
-- **Work**: every project, each with its own page (demo clip, story, stack, screenshots).
-- **About**: background, socials, toolkit carousel, research and education.
-- **Resume**: viewable in the site, with a PDF download.
-- **Extras**: ⌘K / `/` command menu, light and dark themes, generative ambient music (Web Audio, off by default), page transitions, live GitHub star counts, a visitor counter and a 404 page.
+- **Work**: seven featured projects, each with its own page: problem, build, how it works, proof and links to demos on YouTube and X.
+- **Social**, **Time** (Pune clock and the year in dots), **Code** (GitHub calendar and LeetCode), **Yap** (a talk-to-text demo).
+- **The board**: plugs pull out of their sockets, the red switch is the dark mode, the spare socket emails me, and the toy car opens a game or jumps off the end when flicked hard.
+- **Extras**: ⌘K / `/` command menu, generative ambient music, visitor counter, resume and 404 pages. Without WebGL, plain links replace the board.
 
 ## Stack
 
 | Part | Tech |
 | --- | --- |
-| Frontend | Vite 6, React 18, Tailwind CSS v4, framer-motion |
-| Backend | Cloudflare Pages Functions (GitHub GraphQL proxy), D1 (visitor counter, 6 h GitHub cache) |
+| Frontend | Vite 6, React 18, three.js, Tailwind CSS v4, framer-motion |
+| Backend | Cloudflare Pages Functions (GitHub and LeetCode proxies), D1 (visitor counter, 6 h cache) |
 | Content | One file: `frontend/src/content/content.json` |
+
+Code map: `src/board/` is the 3D scene in plain three.js, `src/PlugBoard.jsx` connects it to React, `src/sections/` holds the pages.
 
 ## Run locally
 
@@ -29,7 +30,7 @@ npm run dev                    # site on :5173, proxies /api to :8788
 
 The first time, create the local database with `npx wrangler d1 execute portfolio --file schema.sql --local`.
 
-The site works without the API: the GitHub graph, star counts and visitor counter just hide.
+The site works without the API: it shows the GitHub and LeetCode numbers saved in `content.json`.
 
 ### Secrets
 
@@ -39,13 +40,14 @@ The site works without the API: the GitHub graph, star counts and visitor counte
 
 ## Editing content
 
-Everything shown on the site (projects, experience, socials, toolkit, the "Now" card) lives in `frontend/src/content/content.json`. Project media is in `frontend/public/media`, logos in `frontend/public/logos`.
+Everything shown on the site lives in `frontend/src/content/content.json`. Project media is in `frontend/public/media`.
 
 ## API
 
 | Route | Description |
 | --- | --- |
 | `GET /api/github/contributions` | Contribution calendar and streaks |
+| `GET /api/leetcode` | Solved counts and active days |
 | `GET /api/github/repos?names=owner/repo,...` | Stars, forks, language, last push |
 | `POST /api/visit` / `GET /api/visits` | Visitor counter |
 
