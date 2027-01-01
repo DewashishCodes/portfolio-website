@@ -36,4 +36,16 @@ assert.ok(!run({ x: 8, v: 25 }, { ...world, calm: true }).events.includes('jump'
 // Flicked inwards from the very end: no jump off the end it is leaving.
 const c = Object.assign(createCar(), { x: 12.2, v: -LAUNCH * 2 })
 assert.notEqual(stepCar(c, 1 / 60, world), 'jump')
+
+// Flung past the end while still held: it jumps and is let go. Eased there slowly: it waits at the end.
+const drag = (speed) => {
+  const car = Object.assign(createCar(), { x: 10, aim: 10, held: true })
+  for (let i = 0; i < 60; i++) {
+    car.aim = Math.min(16, car.aim + speed / 60)
+    if (stepCar(car, 1 / 60, world) === 'jump') return car
+  }
+  return car
+}
+assert.deepEqual([drag(20).mode, drag(20).held], ['air', false])
+assert.deepEqual([drag(3).mode, drag(3).x], ['roll', 12])
 console.log('ok')
