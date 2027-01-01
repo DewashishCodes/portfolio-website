@@ -56,6 +56,19 @@ export const Icon = ({ name, size = 20 }) => (
   </svg>
 )
 
+export const IndiaFlag = () => (
+  <svg width="27" height="18" viewBox="0 0 27 18" aria-hidden="true">
+    <path fill="#f93" d="M0 0h27v6H0z" />
+    <path fill="#fff" d="M0 6h27v6H0z" />
+    <path fill="#138808" d="M0 12h27v6H0z" />
+    <g fill="none" stroke="#000080">
+      <circle cx="13.5" cy="9" r="2.3" strokeWidth=".5" />
+      {/* The chakra's 24 spokes, drawn as one dashed ring. */}
+      <circle cx="13.5" cy="9" r="1.1" strokeWidth="2.2" strokeDasharray=".09 .198" />
+    </g>
+  </svg>
+)
+
 export const SearchIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
     <circle cx="11" cy="11" r="6.5" />
