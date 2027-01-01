@@ -1,686 +1,642 @@
 {
-  "_readme": "Single source of truth for the portfolio. Empty fields are hidden. {Name} in intro.lead becomes a project chip.",
+  "_readme": "Single source of truth for the site. The plug board shows the projects with featured: true, in this order.",
   "profile": {
     "name": "Dewashish Lambore",
     "headline": "Founder of Yap · AI & backend engineer · I build products people actually use",
-    "oneLiner": "I code to create value for the end-consumer. From India, for the world.",
     "location": "Pune, India",
-    "next": { "role": "Software Development Intern", "org": "BNY", "when": "Summer 2027" },
+    "resumeUrl": "/resume.pdf",
+    "avatar": "/mascot/kurta/head-smile.webp",
     "now": [
       {
         "role": "Founder",
         "org": "Yap",
-        "url": "https://getyap.pages.dev",
-        "since": ""
+        "url": "https://tryyap.web.app/"
       },
       {
         "role": "Founding Engineer",
         "org": "Astrowithin",
-        "url": "https://astrowithin.me",
-        "icon": "/icons/astrowithin.png",
-        "since": "May 2026"
+        "url": "https://astrowithin.me"
       },
       {
         "role": "AI Research Intern",
         "org": "SCAAI – Symbiosis Centre for Applied AI",
-        "url": "",
-        "icon": "/icons/symbiosis.webp",
-        "since": "Jul 2025"
+        "url": ""
       }
-    ],
-    "resumeUrl": "/resume.pdf",
-    "avatar": "/mascot/kurta/head-smile.webp",
-    "role": "AI & backend engineer",
-    "greetings": [
-      "Hello",
-      "नमस्ते",
-      "नमस्कार"
-    ],
-    "timezone": "IST, UTC+5:30",
-    "motto": "From India, for the world."
+    ]
   },
-  "intro": {
-    "lead": "I build AI products and the backends behind them. I'm building {Yap}, voice typing for Android in the languages India actually speaks, and I make tools for people who work with AI agents: {Agent Office}, {Dolphin} and {Tokenmeter}.",
-    "how": [
-      "Mostly ",
-      "Python",
-      " and ",
-      "FastAPI",
-      " on the backend, ",
-      "TypeScript",
-      " on the front, agents built with ",
-      "Claude Code",
-      " and ",
-      "LangGraph",
-      ", shipped on ",
-      "Cloudflare Workers",
-      " and ",
-      "Docker",
-      "."
+  "hero": {
+    "line": "I build AI products, 0→1 and then 1→100 and beyond.",
+    "from": "From India to the world"
+  },
+  "about": {
+    "bio": [
+      "I build AI products and the backends behind them.",
+      "Right now that’s Yap, voice typing for the languages India actually speaks, and tools for people who work with AI agents."
     ],
-    "workflow": [
+    "timeline": [
       {
-        "title": "Prototype in days, not weeks",
-        "body": "Python and FastAPI to get something real in front of people fast, then iterate on what they actually use.",
-        "tools": [
-          "Python",
-          "FastAPI",
-          "SQLite"
-        ]
+        "when": "Next",
+        "what": "Software Development Intern, BNY, summer 2027"
       },
       {
-        "title": "Agents in the daily loop",
-        "body": "Claude Code, MCP servers and LangGraph do the heavy lifting. Hard-coded guardrails, not the model, get the final say.",
-        "tools": [
-          "Claude Code",
-          "LangGraph",
-          "Gemini API"
-        ]
+        "when": "Now",
+        "what": "Founder, Yap"
       },
       {
-        "title": "Ship small, then harden",
-        "body": "Cloudflare Workers, Docker and Postgres underneath, React or Next.js on top, deployed where the users are.",
-        "tools": [
-          "Cloudflare Workers",
-          "Docker",
-          "PostgreSQL"
-        ]
+        "when": "Now",
+        "what": "Founding Engineer, Astrowithin"
+      },
+      {
+        "when": "Now",
+        "what": "AI Research Intern, SCAAI"
+      },
+      {
+        "when": "Research",
+        "what": "Paper on synthetic EEG at IEEE IES 2026, Australia"
+      },
+      {
+        "when": "Hackathons",
+        "what": "2nd runner-up of 600+ teams, 2Fast2Hack"
+      },
+      {
+        "when": "Studying",
+        "what": "B.Tech, Symbiosis Institute of Technology, Pune"
       }
     ]
   },
   "projects": [
     {
-      "title": "Yap",
-      "short": "Yap",
-      "color": "#e86a1f",
-      "status": "Pilot run",
-      "live": true,
-      "pitch": "Speak in Hinglish, English, Hindi or Marathi and Yap types clean, ready-to-send text in any app, even turning Hinglish into polished English.",
-      "website": "https://getyap.pages.dev",
-      "github": "https://github.com/yap-voice",
-      "media": "/media/yap.webp",
-      "metric": "",
-      "tags": [
-        "Kotlin",
-        "Android",
-        "Cloudflare Workers",
-        "LLM cleanup",
-        "Speech-to-text"
-      ],
-      "icon": "/icons/yap.svg",
       "slug": "yap",
-      "story": [
+      "title": "Yap",
+      "kind": "Voice keyboard for India",
+      "pitch": "Speak Hinglish or an Indian language, and clean text appears in any app.",
+      "featured": true,
+      "color": "#e86a1f",
+      "icon": "/icons/yap.svg",
+      "cover": "/media/covers/yap.webp",
+      "clip": "",
+      "site": {
+        "label": "Try the live demo",
+        "url": "https://tryyap.web.app/"
+      },
+      "github": "",
+      "youtube": "https://youtu.be/Ja8gzSoKT7U",
+      "x": "",
+      "proof": [
         {
-          "label": "Problem",
-          "text": "typing on a phone is slow, and most voice typing breaks the moment you mix Hindi and English the way people actually talk."
+          "value": "12",
+          "label": "Indian languages, Hinglish included"
         },
         {
-          "label": "Built",
-          "text": "an Android app with a floating dictation bubble that works in any text box. AI cleanup removes fillers and fixes punctuation, with voice editing and read-aloud, on a Cloudflare Workers backend."
+          "value": "1.9 s",
+          "label": "for a short dictation, down from 3.0 s on a test phone"
         },
         {
-          "label": "Result",
-          "text": "speak in Hinglish, English, Hindi or Marathi and get clean, ready-to-send text, even Hinglish turned into polished English. Now in a private pilot."
+          "value": "216",
+          "label": "automated tests in the Android app"
         }
       ],
-      "clip": "/media/clips/yap.mp4",
-      "gallery": [
-        "/media/yap-screens.webp"
-      ]
+      "problem": "Typing Indian languages on a phone is slow, and dictation writes down every “um” or breaks when you mix Hindi and English.",
+      "built": "An Android app with a floating bubble that types into any text box, plus voice editing and read-aloud. A Cloudflare backend runs the pilot, with request logging switched off so dictation stays out of the logs.",
+      "how": [
+        {
+          "title": "Hold the bubble",
+          "text": "Talk in any app"
+        },
+        {
+          "title": "Speech to text",
+          "text": "Whisper or an Indic speech engine"
+        },
+        {
+          "title": "Clean up",
+          "text": "Gemini drops fillers and fixes the script"
+        },
+        {
+          "title": "Type it",
+          "text": "Text lands at your cursor"
+        }
+      ],
+      "stack": "Kotlin, Jetpack Compose, Cloudflare Workers, D1, Whisper, Gemini",
+      "note": "Founder. Now in a pilot run."
     },
     {
-      "title": "Agent Office",
-      "short": "Agent Office",
-      "color": "#4f46e5",
-      "status": "Open source",
-      "live": false,
-      "pitch": "A dev team of Claude Code agents you run from your phone. You give the order; they plan, build, review and test it as pull requests; you tap merge.",
-      "website": "",
-      "github": "https://github.com/DewashishCodes/agent-office",
-      "media": "/media/agent-office.webp",
-      "metric": "",
-      "tags": [
-        "Node.js",
-        "Claude Code",
-        "Multi-agent",
-        "Git worktrees",
-        "PWA",
-        "SQLite"
+      "slug": "clawdford",
+      "title": "Clawdford Market",
+      "kind": "Payments for AI agents",
+      "pitch": "Gives an AI agent a budget it can’t exceed, instead of a wallet it can lose.",
+      "featured": true,
+      "color": "#d99a00",
+      "icon": "",
+      "cover": "/media/covers/clawdford.webp",
+      "clip": "",
+      "site": {
+        "label": "Open the market",
+        "url": "https://clawdford-market.pages.dev"
+      },
+      "github": "https://github.com/DewashishCodes/clawdford-market-aevum",
+      "youtube": "https://youtu.be/j8J37zrDX8c",
+      "x": "https://x.com/DewashishHL/status/2130585727549440412",
+      "proof": [
+        {
+          "value": "100+",
+          "label": "smart contract tests"
+        },
+        {
+          "value": "4",
+          "label": "ways to pay, from one-off to streaming"
+        },
+        {
+          "value": "6",
+          "label": "services bought by one agent in a test run"
+        }
       ],
-      "icon": "/icons/agent-office.svg",
+      "problem": "If an agent holds a funded wallet, one leaked key or malicious prompt can drain it.",
+      "built": "A Solidity vault that checks expiry, category, allowlist and three spending caps before any money moves. Around it: buyer and seller SDKs, a service that pays the gas, and an MCP server published on npm.",
+      "how": [
+        {
+          "title": "Set a pass",
+          "text": "Caps per payment, per day and in total"
+        },
+        {
+          "title": "Agent shops",
+          "text": "Through an MCP server"
+        },
+        {
+          "title": "Vault checks",
+          "text": "Every rule, on chain"
+        },
+        {
+          "title": "Seller is paid",
+          "text": "The owner can cancel any time"
+        }
+      ],
+      "stack": "Solidity, Foundry, TypeScript, Next.js, MCP, x402",
+      "note": "Runs on a testnet. No real money involved."
+    },
+    {
       "slug": "agent-office",
-      "story": [
+      "title": "Agent Office",
+      "kind": "A coding team on your phone",
+      "pitch": "Coding agents plan, build, review and test your work. You tap merge.",
+      "featured": true,
+      "color": "#4f46e5",
+      "icon": "/icons/agent-office.svg",
+      "cover": "/media/covers/agent-office.webp",
+      "clip": "",
+      "site": null,
+      "github": "https://github.com/DewashishCodes/agent-office",
+      "youtube": "",
+      "x": "",
+      "proof": [
         {
-          "label": "Problem",
-          "text": "coding agents need constant babysitting, and you can't supervise them away from your desk."
+          "value": "245",
+          "label": "commits"
         },
         {
-          "label": "Built",
-          "text": "an Orchestrator splits orders into tasks; specialist agents work in parallel in their own git worktrees, and a Reviewer and QA agent check every PR before it reaches you."
+          "value": "62",
+          "label": "automated tests"
         },
         {
-          "label": "Result",
-          "text": "a phone-installable PWA with push notifications that approve plans and merge PRs, plus per-agent budgets, deny rules and a kill switch."
+          "value": "1 tap",
+          "label": "to approve a plan or merge a pull request"
         }
       ],
-      "license": "AGPL-3.0",
-      "clip": "",
-      "gallery": []
+      "problem": "Coding agents need someone watching them, which ties you to your desk.",
+      "built": "An orchestrator splits an order into dependent tasks for specialist agents, each in its own copy of the repo. A reviewer and a QA agent check every pull request. Permissions and limits are plain code, not prompts.",
+      "how": [
+        {
+          "title": "You give an order",
+          "text": "From your phone"
+        },
+        {
+          "title": "Orchestrator plans",
+          "text": "Tasks and their order"
+        },
+        {
+          "title": "Agents build",
+          "text": "In parallel, without clashing"
+        },
+        {
+          "title": "Review and QA",
+          "text": "Then you merge"
+        }
+      ],
+      "stack": "Node.js, SQLite, Claude Code, MCP, git worktrees, PWA",
+      "note": "Open source under AGPL-3.0. Tested on Windows 11."
     },
     {
-      "title": "Dolphin",
-      "short": "Dolphin",
-      "color": "#0284c7",
-      "status": "Open source",
-      "live": false,
-      "pitch": "Open-source persistent memory for LLM apps and AI agents: vector search plus a knowledge graph.",
-      "website": "",
-      "github": "https://github.com/DewashishCodes/dolphin",
-      "media": "/media/dolphin.webp",
-      "metric": "",
-      "tags": [
-        "Python",
-        "Knowledge graph",
-        "Vector search",
-        "MCP",
-        "SQLite",
-        "Ollama"
-      ],
-      "icon": "/icons/dolphin.webp",
       "slug": "dolphin",
-      "story": [
-        {
-          "label": "Problem",
-          "text": "LLM apps and agent sessions forget everything between conversations."
-        },
-        {
-          "label": "Built",
-          "text": "a Python SDK (add, search, get_context) and an MCP server + Claude Code plugin; an LLM extracts subject-relationship-object triples into a graph, and recall walks one hop out so related facts surface even with no shared words."
-        },
-        {
-          "label": "Result",
-          "text": "runs fully local (SQLite, ONNX embeddings, Ollama), published on PyPI as dolphin-memory; my most-starred repo."
-        }
-      ],
-      "license": "",
+      "title": "Dolphin",
+      "kind": "Memory for AI apps",
+      "pitch": "Lets AI apps and coding agents remember you from one session to the next.",
+      "featured": true,
+      "color": "#0284c7",
+      "icon": "/icons/dolphin.webp",
+      "cover": "",
       "clip": "/media/clips/dolphin.mp4",
-      "gallery": [
-        "/media/dolphin-graph.webp"
-      ]
-    },
-    {
-      "title": "Tokenmeter",
-      "short": "Tokenmeter",
-      "color": "#059669",
-      "status": "Open source",
-      "live": false,
-      "pitch": "A local-first Windows dashboard for Claude Code usage: tokens, costs, cache savings and activity, fully offline.",
-      "website": "https://github.com/DewashishCodes/tokenmeter/releases/latest",
-      "github": "https://github.com/DewashishCodes/tokenmeter",
-      "media": "/media/tokenmeter.webp",
-      "metric": "",
-      "tags": [
-        "JavaScript",
-        "Electron",
-        "Windows",
-        "Data viz",
-        "Local-first"
-      ],
-      "icon": "/icons/tokenmeter.webp",
-      "slug": "tokenmeter",
-      "story": [
+      "site": null,
+      "github": "https://github.com/DewashishCodes/dolphin",
+      "youtube": "https://youtu.be/9d-1TUyvZTA",
+      "x": "https://x.com/DewashishHL/status/2043359492247900416",
+      "proof": [
         {
-          "label": "Problem",
-          "text": "heavy Claude Code users can't see where their tokens and money go."
+          "value": "14",
+          "label": "GitHub stars, my most-starred repo"
         },
         {
-          "label": "Built",
-          "text": "an Electron app that reads local session files and shows cost, cache savings, a 30-day projection, a 90-day heatmap, peak hours and per-project sparklines."
+          "value": "32",
+          "label": "SDK tests"
         },
         {
-          "label": "Result",
-          "text": "zero telemetry, no API keys, a system-tray counter and a pixel companion; shipped as installer and portable builds."
+          "value": "3",
+          "label": "ways in: Python SDK, MCP server, Claude Code plugin"
         }
       ],
-      "license": "MIT",
-      "clip": "",
-      "gallery": [
-        "/media/tokenmeter-2.webp",
-        "/media/tokenmeter-3.webp"
-      ]
+      "problem": "AI apps forget everything the moment a conversation ends.",
+      "built": "A memory layer that pulls facts out of conversations and stores them as a graph. Recall combines search by meaning with one hop through the graph, so it finds related facts that share no words with the question.",
+      "how": [
+        {
+          "title": "Listen",
+          "text": "Read the conversation"
+        },
+        {
+          "title": "Extract",
+          "text": "Turn it into linked facts"
+        },
+        {
+          "title": "Store",
+          "text": "In SQLite or Supabase"
+        },
+        {
+          "title": "Recall",
+          "text": "Search, then one hop out"
+        }
+      ],
+      "stack": "Python, SQLite, ONNX embeddings, MCP, Ollama, Supabase",
+      "note": "Open source under MIT. Published on PyPI as dolphin-memory."
     },
     {
-      "title": "Janus",
-      "short": "Janus",
-      "color": "#7c3aed",
-      "status": "Open source",
-      "live": false,
-      "pitch": "An AI revenue-recovery agent for failed payments, broken mandates and overdue B2B invoices. Razorpay Buildathon, Track 03.",
-      "website": "",
-      "github": "https://github.com/DewashishCodes/Janus",
-      "media": "/media/janus.webp",
-      "metric": "Razorpay Buildathon · Track 03",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "Gemini",
-        "Postgres",
-        "Next.js",
-        "Guardrails"
-      ],
-      "icon": "/icons/janus.webp",
       "slug": "janus",
-      "story": [
+      "title": "Janus",
+      "kind": "Recovers failed payments",
+      "pitch": "An AI agent that chases failed payments, with fixed rules that overrule the AI.",
+      "featured": true,
+      "color": "#7c3aed",
+      "icon": "/icons/janus.webp",
+      "cover": "",
+      "clip": "/media/clips/janus.mp4",
+      "site": null,
+      "github": "https://github.com/DewashishCodes/Janus",
+      "youtube": "https://youtu.be/TJOCuPYJ0XM",
+      "x": "",
+      "proof": [
         {
-          "label": "Problem",
-          "text": "revenue leaks through failed debits, revoked mandates and late invoices, each handled reactively with no record of what was tried."
+          "value": "173",
+          "label": "automated tests"
         },
         {
-          "label": "Built",
-          "text": "one agent that detects, diagnoses the root cause, picks a bounded action on an escalating channel ladder (nudge, SMS/email, voice, human) and reports ₹ at risk vs ₹ recovered."
+          "value": "3",
+          "label": "problems covered: failed debits, revoked mandates, late invoices"
         },
         {
-          "label": "Result",
-          "text": "guardrails written as tested code, not prompts, that can override the LLM; a full replayable audit trail and a live recovery dashboard."
+          "value": "6",
+          "label": "steps per case, ending in an audit record"
         }
       ],
-      "license": "",
-      "clip": "/media/clips/janus.mp4",
-      "gallery": []
+      "problem": "Businesses chase failed payments in separate tools, with little record of what was tried or why.",
+      "built": "A pipeline that finds the cause, lets the AI suggest the next step, then checks it against compliance rules that live in code. If a rule is broken, the rule wins.",
+      "how": [
+        {
+          "title": "Detect",
+          "text": "A payment fails"
+        },
+        {
+          "title": "Diagnose",
+          "text": "Find the real cause"
+        },
+        {
+          "title": "Propose and check",
+          "text": "AI suggests, rules decide"
+        },
+        {
+          "title": "Act and record",
+          "text": "Full audit trail"
+        }
+      ],
+      "stack": "Python, FastAPI, PostgreSQL, Next.js, Gemini, Docker",
+      "note": "Built for the Razorpay Buildathon using simulated payment data."
     },
     {
-      "title": "BharatPrivacyPrint",
-      "short": "BharatPrivacyPrint",
-      "color": "#f97316",
-      "status": "Live",
-      "live": true,
-      "pitch": "Send your Aadhaar or PAN to a print shop without leaving a copy behind. Files are encrypted on your phone, and the link self-destructs after printing.",
-      "website": "https://bharatprivacyprint.pages.dev",
-      "github": "https://github.com/DewashishCodes/BharatPrivacyPrint",
-      "media": "/media/bharatprivacyprint.webp",
-      "metric": "AES-256 on device · zero-knowledge links",
-      "tags": [
-        "React",
-        "Web Crypto",
-        "Supabase",
-        "PWA",
-        "Cloudflare Pages",
-        "i18n"
-      ],
-      "icon": "/icons/bharatprivacyprint.webp",
-      "slug": "bharatprivacyprint",
-      "story": [
+      "slug": "thahaka",
+      "title": "Thahaka",
+      "kind": "Laugh meter for comics",
+      "pitch": "Records a stand-up set, finds every laugh and shows which jokes landed.",
+      "featured": true,
+      "color": "#b8860b",
+      "icon": "",
+      "cover": "/media/covers/thahaka.webp",
+      "clip": "",
+      "site": {
+        "label": "Try it",
+        "url": "https://thahaka.dewashish-lambore.workers.dev"
+      },
+      "github": "https://github.com/DewashishCodes/thahaka",
+      "youtube": "https://youtu.be/BIru2LXQnxU",
+      "x": "",
+      "proof": [
         {
-          "label": "Problem",
-          "text": "every Aadhaar or PAN sent to a print shop over WhatsApp, email or USB stays on their computer for good, with no way to delete it."
+          "value": "In browser",
+          "label": "laugh detection, on your own device"
         },
         {
-          "label": "Built",
-          "text": "a PWA that encrypts the document on your phone (AES-256-GCM, key only in the URL fragment), then shares a link that expires after N opens or N minutes, with an optional PIN."
+          "value": "5 s",
+          "label": "between automatic saves"
         },
         {
-          "label": "Result",
-          "text": "the print shop opens the link, it auto-prints, and the link self-destructs. The server only ever sees encrypted blobs. Free, no account, Hindi first with 22 Indian languages."
+          "value": "3",
+          "label": "languages for voice commands"
         }
       ],
+      "problem": "New comics rewatch recordings for hours and still can’t tell a bad joke from a cold room.",
+      "built": "A web app that runs a sound-recognition model in the browser and scores each laugh against how noisy the room was to begin with. Comics can edit the report by voice in Hinglish, Hindi or English.",
+      "how": [
+        {
+          "title": "Measure the room",
+          "text": "A 10-second baseline"
+        },
+        {
+          "title": "Record the set",
+          "text": "Saved as you go"
+        },
+        {
+          "title": "Find the laughs",
+          "text": "With the YAMNet model"
+        },
+        {
+          "title": "Get the report",
+          "text": "Joke by joke"
+        }
+      ],
+      "stack": "TypeScript, React, TensorFlow.js, Cloudflare Workers, PWA",
+      "note": "Open source under MIT."
+    },
+    {
+      "slug": "periphery",
+      "title": "Periphery",
+      "kind": "Touchpad gestures in Rust",
+      "pitch": "Turns the edges of a Windows touchpad into volume, brightness and window controls.",
+      "featured": true,
+      "color": "#3b82f6",
+      "icon": "",
+      "cover": "/media/covers/periphery.webp",
+      "clip": "",
+      "site": {
+        "label": "Download",
+        "url": "https://github.com/DewashishCodes/periphery/releases/latest"
+      },
+      "github": "https://github.com/DewashishCodes/periphery",
+      "youtube": "https://youtu.be/6zjoTjGvz-Y",
+      "x": "https://x.com/DewashishHL/status/2134714037602865568",
+      "proof": [
+        {
+          "value": "84",
+          "label": "downloads"
+        },
+        {
+          "value": "4 MB",
+          "label": "in a single file"
+        },
+        {
+          "value": "0",
+          "label": "network connections"
+        }
+      ],
+      "problem": "The edges of a Windows touchpad do nothing, while volume and brightness are buried in keys and menus.",
+      "built": "A small tray app in Rust that reads raw touch data from the touchpad and talks directly to Windows audio and the display driver.",
+      "how": [
+        {
+          "title": "Touch an edge",
+          "text": "Raw touch data is read"
+        },
+        {
+          "title": "Recognise it",
+          "text": "Slide or corner double-tap"
+        },
+        {
+          "title": "Act",
+          "text": "Volume, brightness, windows or tabs"
+        },
+        {
+          "title": "Step away",
+          "text": "Mouse hook removed after each gesture"
+        }
+      ],
+      "stack": "Rust, Win32, Raw Input, Core Audio, egui",
+      "note": "Open source under MIT. 5 GitHub stars."
+    },
+    {
+      "slug": "tokenmeter",
+      "title": "Tokenmeter",
+      "kind": "Claude Code usage dashboard",
+      "pitch": "Shows where your Claude Code tokens and money go, without sending anything off your computer.",
+      "featured": false,
+      "color": "#059669",
+      "icon": "/icons/tokenmeter.webp",
+      "cover": "/media/tokenmeter.webp",
+      "clip": "",
+      "site": {
+        "label": "Download",
+        "url": "https://github.com/DewashishCodes/tokenmeter/releases/latest"
+      },
+      "github": "https://github.com/DewashishCodes/tokenmeter",
+      "youtube": "",
+      "x": "https://x.com/DewashishHL/status/2054986737567531484",
+      "proof": [
+        {
+          "value": "260",
+          "label": "downloads"
+        },
+        {
+          "value": "13",
+          "label": "GitHub stars"
+        },
+        {
+          "value": "0",
+          "label": "API keys or tracking"
+        }
+      ],
+      "problem": "Heavy Claude Code users can’t see where their tokens and money go.",
+      "built": "A Windows app that reads local session files and shows cost, cache savings, a 30-day projection, a 90-day heatmap and peak hours. It has a system tray counter and a pixel companion.",
+      "how": [
+        {
+          "title": "Read",
+          "text": "Local session files only"
+        },
+        {
+          "title": "Add up",
+          "text": "Tokens, cost and cache savings"
+        },
+        {
+          "title": "Show",
+          "text": "By day, hour and project"
+        },
+        {
+          "title": "Look ahead",
+          "text": "A 30-day cost projection"
+        }
+      ],
+      "stack": "JavaScript, Electron",
+      "note": "Open source. Works fully offline."
+    },
+    {
+      "slug": "bharatprivacyprint",
+      "title": "BharatPrivacyPrint",
+      "kind": "Private printing for ID documents",
+      "pitch": "Send your Aadhaar or PAN to a print shop without leaving a copy behind.",
+      "featured": false,
+      "color": "#f97316",
+      "icon": "/icons/bharatprivacyprint.webp",
+      "cover": "/media/bharatprivacyprint.webp",
       "clip": "/media/clips/bharatprivacyprint.mp4",
-      "gallery": []
+      "site": {
+        "label": "Try it",
+        "url": "https://bharatprivacyprint.pages.dev"
+      },
+      "github": "https://github.com/DewashishCodes/BharatPrivacyPrint",
+      "youtube": "",
+      "x": "",
+      "proof": [
+        {
+          "value": "22",
+          "label": "Indian languages, Hindi first"
+        },
+        {
+          "value": "AES-256",
+          "label": "encryption on your own phone"
+        },
+        {
+          "value": "Free",
+          "label": "and no account needed"
+        }
+      ],
+      "problem": "Every Aadhaar or PAN sent to a print shop over WhatsApp, email or USB can stay on their computer for good.",
+      "built": "A web app that encrypts the document on your phone and shares a link that expires after a set number of opens or minutes, with an optional PIN. The server only ever sees encrypted data.",
+      "how": [
+        {
+          "title": "Encrypt",
+          "text": "On your phone"
+        },
+        {
+          "title": "Share",
+          "text": "A link that holds the key"
+        },
+        {
+          "title": "Print",
+          "text": "The shop opens it and it prints"
+        },
+        {
+          "title": "Vanish",
+          "text": "The link stops working"
+        }
+      ],
+      "stack": "React, Web Crypto, Supabase, PWA, Cloudflare Pages",
+      "note": "Live and open source."
     }
   ],
-  "moreProjects": [
+  "more": [
     {
-      "title": "Flying Roadster Sim",
-      "pitch": "Fan-made browser sim of the flying Roadster reveal: cold-gas jets, 8 seconds of air, three stages.",
-      "url": "https://github.com/DewashishCodes/tesla-roadster-sim"
-    },
-    {
-      "title": "Takshashila",
-      "pitch": "Multi-agent Claude Code orchestration with persistent workspaces and memory.",
-      "url": "https://github.com/DewashishCodes/takshashila"
+      "title": "Flying Roadster",
+      "url": "https://dewashishcodes.github.io/tesla-roadster-sim/"
     },
     {
       "title": "Mycelium",
-      "pitch": "Git for resumes, a CLI in Go.",
       "url": "https://github.com/DewashishCodes/mycelium"
     },
     {
-      "title": "DeepMind HOPE in PyTorch",
-      "pitch": "From-scratch reimplementation with differentiable memory.",
-      "url": "https://github.com/DewashishCodes/Nested-Learning"
-    },
-    {
       "title": "VisualTorch",
-      "pitch": "Visual compiler and IDE for PyTorch.",
       "url": "https://github.com/DewashishCodes/VisualTorch"
-    },
-    {
-      "title": "RedLantern",
-      "pitch": "Cuts prompt tokens up to 68% via Mandarin.",
-      "url": "https://github.com/DewashishCodes/RedLantern"
-    },
-    {
-      "title": "OCR-Forge-CLI",
-      "pitch": "OCR command-line tool.",
-      "url": "https://github.com/DewashishCodes/OCR-Forge-CLI"
-    },
-    {
-      "title": "amuseUSB",
-      "pitch": "",
-      "url": "https://github.com/DewashishCodes/amuseUSB"
-    },
-    {
-      "title": "Attores-Studio",
-      "pitch": "",
-      "url": "https://github.com/DewashishCodes/Attores-Studio"
     }
   ],
-  "highlights": [
-    {
-      "place": "P1",
-      "title": "IEEE IES 2026, Australia",
-      "detail": "Paper on high-fidelity synthetic EEG generation with 1D U-Net diffusion models"
-    },
-    {
-      "place": "P2",
-      "title": "2nd Runner-Up, 2Fast2Hack",
-      "detail": "Google Developer Group, out of 600+ teams"
-    },
-    {
-      "place": "P3",
-      "title": "Top 180 of 46,178",
-      "detail": "Bajaj Finserv HackRx 6.0"
-    },
-    {
-      "place": "FASTEST LAP",
-      "title": "Amazon ML Summer School 2026",
-      "detail": "Selected participant"
-    },
-    {
-      "place": "PIT WALL",
-      "title": "6+ national hackathon wins and finals",
-      "detail": "Including events associated with Google and Bajaj Finserv"
-    }
-  ],
-  "github": {
-    "username": "DewashishCodes",
-    "fallback": {
-      "publicRepos": 55,
-      "followers": 16,
-      "totalStars": 53
-    }
-  },
-  "stack": {
-    "Languages": [
-      "Python",
-      "Go",
-      "C++",
-      "C",
-      "JavaScript",
-      "TypeScript",
-      "SQL",
-      "Kotlin"
-    ],
-    "AI / ML": [
-      "PyTorch",
-      "CUDA",
-      "Scikit-learn",
-      "NumPy",
-      "Pandas",
-      "PySpark",
-      "Computer vision",
-      "Hugging Face",
-      "Diffusion models",
-      "Gemini API",
-      "Ollama"
-    ],
-    "Agentic stack": [
-      "Claude Code",
-      "LangChain",
-      "LangGraph",
-      "RAG",
-      "Vector DBs",
-      "Multi-agent orchestration",
-      "MCP servers",
-      "Claude Code plugins",
-      "Persistent agent memory",
-      "Hermes Agent",
-      "Guardrailed agents"
-    ],
-    "Backend & infra": [
-      "FastAPI",
-      "REST APIs",
-      "Microservices",
-      "Node.js",
-      "Docker",
-      "AWS",
-      "GCP",
-      "Azure",
-      "Cloudflare Workers",
-      "Apache Airflow",
-      "ETL pipelines",
-      "PostgreSQL",
-      "MySQL",
-      "SQLite",
-      "Supabase"
-    ],
-    "Frontend & apps": [
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "Electron",
-      "PWA",
-      "Android Studio"
-    ]
-  },
-  "research": [
-    {
-      "title": "High-Fidelity Synthetic EEG Generation Using 1D U-Net-Based Denoising Diffusion Models for EEG-Centric AI/ML Applications",
-      "venue": "IEEE IES 2026, Australia",
-      "authors": "",
-      "abstract": "A 1D U-Net denoising diffusion model that generates high-fidelity synthetic EEG signals for EEG-centric AI/ML applications.",
-      "link": "",
-      "figure": ""
-    },
-    {
-      "title": "AI research at SCAAI",
-      "venue": "Symbiosis Centre for Applied AI, Pune",
-      "abstract": "Interest-rate prediction on confidential financial data: a leakage-free pipeline over 100+ features and regression/neural models reaching 2.56% MAE, deployed on AWS/GCP.",
-      "link": ""
-    },
-    {
-      "title": "DeepMind HOPE / Nested Learning in PyTorch",
-      "venue": "Independent reimplementation",
-      "abstract": "From-scratch PyTorch reimplementation of the HOPE architecture with differentiable memory.",
-      "link": "https://github.com/DewashishCodes/Nested-Learning"
-    }
-  ],
+  "carGame": "https://dewashishcodes.github.io/tesla-roadster-sim/",
   "socials": [
     {
       "platform": "LinkedIn",
+      "icon": "linkedin",
       "handle": "Dewashish Lambore",
-      "url": "https://www.linkedin.com/in/dewashish-lambore-927048318/",
-      "followers": "1,598",
-      "showFollowers": true,
-      "about": "Build-in-public posts on AI agents, memory systems and open source"
-    },
-    {
-      "platform": "Instagram",
-      "handle": "@dewashish.ai",
-      "url": "https://www.instagram.com/dewashish.ai/",
-      "followers": "43",
-      "showFollowers": false,
-      "about": "A nerd who builds cool AI products"
+      "url": "https://www.linkedin.com/in/dewashish-lambore-927048318/"
     },
     {
       "platform": "X",
+      "icon": "x",
       "handle": "@DewashishHL",
-      "url": "https://x.com/DewashishHL",
-      "followers": "",
-      "showFollowers": false,
-      "about": ""
+      "url": "https://x.com/DewashishHL"
     },
     {
-      "platform": "GitHub",
-      "handle": "DewashishCodes",
+      "platform": "YouTube",
+      "icon": "youtube",
+      "handle": "@dewashishlambore448",
+      "url": "https://www.youtube.com/@dewashishlambore448"
+    },
+    {
+      "platform": "Instagram",
+      "icon": "instagram",
+      "handle": "@dewashish.ai",
+      "url": "https://www.instagram.com/dewashish.ai/"
+    }
+  ],
+  "code": {
+    "github": {
+      "username": "DewashishCodes",
       "url": "https://github.com/DewashishCodes",
-      "followers": "16",
-      "showFollowers": false,
-      "about": "55 public repos"
-    }
-  ],
-  "bestPosts": [
-    {
-      "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/dewashish-lambore-927048318/recent-activity/all/",
-      "impressions": 2756,
-      "caption": "I built a personal AI agent for ₹0 on a spare Poco M3: Hermes Agent, connected to Gmail, Drive, Notion and GitHub, reachable on Telegram 24/7."
+      "total": 5085,
+      "publicRepos": 55,
+      "totalStars": 53,
+      "start": "2025-12-28",
+      "levels": "1111011101011000101100010111101001001001101111111011101111111110010011101111111101110001100001100100000011000000001000101011111101101010110101110011000010001111001111101100111011111110101111001111110101100100111111000001110101000000010021210100111110011110110111111110111001211110001011202114110101213110112111241110012103111010111311120111100012101100112023111314001420"
     },
-    {
-      "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/dewashish-lambore-927048318/recent-activity/all/",
-      "impressions": 1434,
-      "caption": "Meet Janus: an AI agent that recovers failed payments, where hard-coded guardrails, not the LLM, get the final say."
-    },
-    {
-      "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/dewashish-lambore-927048318/recent-activity/all/",
-      "impressions": 1329,
-      "caption": "Mycelium: Git for your resumes. Branching, semantic diffs, time travel and an AI audit, in a Go CLI."
-    },
-    {
-      "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/dewashish-lambore-927048318/recent-activity/all/",
-      "impressions": 1020,
-      "caption": "I manage a software team from my phone. None of them are human. Introducing Agent Office."
+    "leetcode": {
+      "username": "dewashishcodes",
+      "url": "https://leetcode.com/u/dewashishcodes/",
+      "total": 312,
+      "easy": 119,
+      "medium": 161,
+      "hard": 32,
+      "activeDays": 128
     }
-  ],
-  "education": [
-    {
-      "institution": "Symbiosis Institute of Technology (SIT), Pune",
-      "degree": "B.Tech",
-      "field": "Electronics and Telecommunication",
-      "years": "Expected May 2028",
-      "cgpa": "8.40",
-      "notes": ""
-    }
-  ],
+  },
+  "yap": {
+    "url": "https://tryyap.web.app/",
+    "samples": [
+      {
+        "label": "Hinglish",
+        "said": "yaar kal ka meeting 5 baje kar do, main thoda late ho jaunga",
+        "typed": "Could we move tomorrow’s meeting to 5 pm? I’ll be a little late."
+      },
+      {
+        "label": "Marathi",
+        "said": "उद्या सकाळी मी ऑफिसला येणार नाही, घरून काम करतो",
+        "typed": "I won’t be in the office tomorrow morning. I’ll work from home."
+      },
+      {
+        "label": "Messy English",
+        "said": "um so can you like send me the the final deck by tonight",
+        "typed": "Could you send me the final deck by tonight?"
+      }
+    ]
+  },
   "contact": {
     "email": "dewashish.lambore@gmail.com",
-    "headline": "Let's work together.",
-    "subline": "Open to AI, agents and full-stack roles, and to building products with you."
+    "ideaSubject": "I have an idea"
   },
+  "education": [
+    {
+      "institution": "Symbiosis Institute of Technology (SIT), Pune"
+    }
+  ],
   "seo": {
     "title": "Dewashish Lambore · AI & backend engineer",
     "description": "Founder of Yap and AI engineer building agents, memory systems and products people use.",
     "ogImage": "/og.png",
     "url": ""
-  },
-  "experience": [
-    {
-      "role": "Incoming Software Development Intern",
-      "org": "BNY",
-      "dates": "Summer 2027",
-      "location": "",
-      "bullets": []
-    },
-    {
-      "role": "Founder",
-      "org": "Yap",
-      "dates": "Pilot run",
-      "location": "India",
-      "bullets": [
-        "Building Yap, voice typing for Android in Hinglish, English, Hindi and Marathi, now in a pilot run."
-      ],
-      "url": "https://getyap.pages.dev"
-    },
-    {
-      "role": "Founding Engineer (part-time)",
-      "org": "Astrowithin",
-      "dates": "May 2026 – Present",
-      "location": "Remote",
-      "bullets": []
-    },
-    {
-      "role": "AI Research Intern",
-      "org": "SCAAI – Symbiosis Centre for Applied AI",
-      "dates": "Jul 2025 – Present",
-      "location": "Pune · Hybrid",
-      "bullets": [
-        "Engineered an interest-rate prediction pipeline with preprocessing across 100+ features, eliminating data leakage.",
-        "Led design and training of regression and neural-network models, reaching a mean absolute error of 2.56%.",
-        "Deployed the AI solutions on AWS/GCP with secure handling of confidential financial data."
-      ]
-    },
-    {
-      "role": "SDE Intern",
-      "org": "Invest4Edu (InvestValue)",
-      "dates": "Feb 2026 – Apr 2026",
-      "location": "Remote",
-      "bullets": [
-        "Built distributed ETL scraping and ingestion pipelines in Python for 1,000+ scholarship records.",
-        "Designed a collaborative + content-based recommendation system for 5,000+ active users.",
-        "Integrated scholarship data services into the core investment platform via REST APIs."
-      ]
-    },
-    {
-      "role": "Project Intern",
-      "org": "Ecosan Services Foundation",
-      "dates": "Jan 2026 – Apr 2026",
-      "location": "Pune · Hybrid",
-      "bullets": [
-        "Built the backend and core calculation engine for SanOpps, migrating a WASH cost-benefit tool from Excel to the web.",
-        "Led deployments and version control for a production-ready platform."
-      ]
-    }
-  ],
-  "certifications": [
-    "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional – Oracle",
-    "Advanced Learning Algorithms – DeepLearning.AI",
-    "Supervised Machine Learning: Regression and Classification – DeepLearning.AI",
-    "MATLAB Machine Learning Onramp – MathWorks"
-  ],
-  "otherAchievements": [
-    "Built a lab component management system adopted college-wide, serving 800+ users",
-    "Ran faculty workshops on LLM workflows and AI automation, rated 4.98/5"
-  ],
-  "logos": {
-    "Python": "python",
-    "Go": "go",
-    "C++": "cplusplus",
-    "C": "c",
-    "JavaScript": "javascript",
-    "TypeScript": "typescript",
-    "Kotlin": "kotlin",
-    "PyTorch": "pytorch",
-    "CUDA": "nvidia",
-    "Scikit-learn": "scikitlearn",
-    "NumPy": "numpy",
-    "Pandas": "pandas",
-    "PySpark": "apachespark",
-    "Hugging Face": "huggingface",
-    "Gemini API": "googlegemini",
-    "Ollama": "ollama",
-    "Claude Code": "claude",
-    "LangChain": "langchain",
-    "LangGraph": "langchain",
-    "Claude Code plugins": "claude",
-    "FastAPI": "fastapi",
-    "Node.js": "nodejs",
-    "Docker": "docker",
-    "AWS": "aws",
-    "GCP": "googlecloud",
-    "Azure": "azure",
-    "Cloudflare Workers": "cloudflare",
-    "Apache Airflow": "airflow",
-    "PostgreSQL": "postgresql",
-    "MySQL": "mysql",
-    "SQLite": "sqlite",
-    "Supabase": "supabase",
-    "React": "react",
-    "Next.js": "nextjs",
-    "Tailwind CSS": "tailwindcss",
-    "Electron": "electron",
-    "PWA": "pwa",
-    "Android Studio": "androidstudio"
   }
 }

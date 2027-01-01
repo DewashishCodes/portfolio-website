@@ -57,3 +57,11 @@ export function streaks(days, today) {
   for (let i = past.length - 1; i >= 0 && past[i].count > 0; i--) current++
   return [current, longest]
 }
+
+/** Flatten LeetCode's reply, or null when it isn't the shape we expect (so it never gets cached). */
+export function leetcodeStats(body) {
+  const user = body?.data?.matchedUser
+  const n = Object.fromEntries((user?.submitStatsGlobal?.acSubmissionNum ?? []).map((x) => [x.difficulty, x.count]))
+  const out = { total: n.All, easy: n.Easy, medium: n.Medium, hard: n.Hard, activeDays: user?.userCalendar?.totalActiveDays }
+  return Object.values(out).every(Number.isInteger) ? out : null
+}

@@ -1,142 +1,32 @@
 @import 'tailwindcss';
+@import './site.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tokens measured from the reference (see minimal_pivot.md §3). */
 :root {
-  --page: #f0efeb;
   --col: #faf8f3;
-  --ink: #39352f;
-  --body: #1d1d20;
+  --ink: #1d1d20;
   --muted: #736d64;
   --line: #e7e2d9;
   --chip: #f1ede5;
-  --accent: #e8552a;
-  --g0: #ebe7df;
-  --g1: #b4dfa9;
-  --g2: #74c467;
-  --g3: #3f9e4a;
-  --g4: #1f6a2c;
-  --snake: #e8552a;
   color-scheme: light;
 }
 .dark {
-  --page: #050506;
   --col: #111113;
-  --ink: #f2f0ec;
-  --body: #e8e6e1;
+  --ink: #e8e6e1;
   --muted: #a3a3a8;
   --line: #242427;
   --chip: #1c1c1f;
-  --g0: #1d1d20;
-  --g1: #0e4429;
-  --g2: #006d32;
-  --g3: #26a641;
-  --g4: #39d353;
   color-scheme: dark;
 }
 
+/* Used by the command menu. */
 @theme inline {
-  --color-page: var(--page);
   --color-col: var(--col);
   --color-ink: var(--ink);
-  --color-body: var(--body);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-chip: var(--chip);
-  --color-accent: var(--accent);
-  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-num: 'Manrope', 'Geist', sans-serif;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-sans: 'Anek Latin', 'Anek Devanagari', ui-sans-serif, system-ui, sans-serif;
 }
-
-html {
-  background: var(--page);
-  scroll-padding-top: 80px;
-}
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--body);
-  font: 16px/24px var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
-::selection {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-.h1 { font-size: 40px; line-height: 42px; letter-spacing: -1.8px; font-weight: 600; color: var(--ink); }
-.h1-sub { font-size: 32px; line-height: 36px; letter-spacing: -1.1px; font-weight: 600; color: var(--ink); }
-.h2 { font-size: 19px; line-height: 24.7px; letter-spacing: -0.57px; font-weight: 600; color: var(--ink); }
-.h3 { font-size: 16px; line-height: 24px; letter-spacing: -0.24px; font-weight: 550; color: var(--ink); }
-.copy { font-size: 15px; line-height: 22.5px; letter-spacing: -0.2px; color: var(--muted); }
-.lead { font-size: 19px; line-height: 32px; letter-spacing: -0.2px; color: var(--ink); }
 .meta { font-size: 13px; color: var(--muted); }
-
-.link {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s var(--ease-out);
-}
-.link:hover { text-decoration-color: var(--muted); }
-
-.arrow { transition: transform 0.25s var(--ease-out); }
-.group:hover .arrow { transform: translate(1.5px, -1.5px); }
-
-/* ---- Hover motion ---- */
-.lift { transition: transform 0.35s var(--ease-out), border-color 0.25s, box-shadow 0.35s var(--ease-out); }
-.lift:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--muted) 35%, var(--line)); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.25); }
-.pop { transition: transform 0.25s var(--ease-out), color 0.2s; }
-.pop:hover { transform: scale(1.12); }
-.pop:active { transform: scale(0.94); }
-.gh-cell { transition: opacity 0.2s; }
-svg:hover > .gh-cell { opacity: 0.55; }
-svg:hover > .gh-cell:hover { opacity: 1; }
-
-/* Project row: tint sweeps in, title nudges right. */
-.row { position: relative; }
-.row::before {
-  content: '';
-  position: absolute;
-  inset: 0 -14px;
-  border-radius: 12px;
-  background: var(--chip);
-  opacity: 0;
-  transform: scaleY(0.92);
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-  z-index: -1;
-}
-.row:hover::before { opacity: 0.7; transform: none; }
-.row .row-title { transition: transform 0.3s var(--ease-out); }
-.row:hover .row-title { transform: translateX(3px); }
-
-/* Infinite logo carousel; pauses under the pointer. */
-.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; width: max-content; gap: 10px; animation: marquee var(--dur, 40s) linear infinite; }
-.marquee-track.reverse { animation-direction: reverse; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(calc(-50% - 5px)); } }
-
-@keyframes float { 50% { transform: translateY(-8px); } }
-
-/* Music toggle: three bars that dance while ambient audio plays. */
-.eq { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
-.eq i { width: 2px; height: 3px; border-radius: 1px; background: currentColor; transition: height 0.3s; }
-.eq.on i { animation: eq 0.9s ease-in-out infinite alternate; }
-.eq.on i:nth-child(2) { animation-delay: -0.3s; }
-.eq.on i:nth-child(3) { animation-delay: -0.6s; }
-@keyframes eq { from { height: 3px; } to { height: 12px; } }
-
-a, button { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  /* A 0.01ms infinite loop would flicker: show the carousel as a static wrapped list instead. */
-  .marquee { mask-image: none; }
-  .marquee-track { animation: none !important; width: auto; flex-wrap: wrap; }
-  .marquee-track > [aria-hidden='true'] { display: none; }
-}
