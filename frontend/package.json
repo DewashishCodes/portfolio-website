@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "api": "wrangler pages dev dist --port 8788",
     "deploy": "npm run build && wrangler pages deploy dist",
-    "test": "node server/lib.test.js"
+    "test": "node server/lib.test.js && node src/activity.test.js && node src/board/car.test.js"
   },
   "dependencies": {
     "framer-motion": "^14.9.0",
