@@ -2,18 +2,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { isAmbientOn, toggleAmbient } from './ambient'
 import content from './content/content.json'
-import { AppIcon, Icons, toggleTheme } from './ui'
+import { AppIcon, SearchIcon, navigate, openLink, toggleTheme } from './ui'
 
-const { projects, profile, contact, socials } = content
+const { projects, contact, socials, code, carGame } = content
 
-export const openCommandMenu = () => dispatchEvent(new Event('opencommand'))
-
-function go(path) {
-  if (path !== location.pathname) {
-    history.pushState(null, '', path)
-    dispatchEvent(new PopStateEvent('popstate'))
-  }
-}
+const PAGES = [['Home', '/'], ['Work', '/projects'], ['Social', '/social'], ['Time', '/time'], ['Code', '/code'], ['Yap', '/yap'], ['About', '/about'], ['Resume', '/resume']]
 
 const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable
 
@@ -35,12 +28,9 @@ export default function CommandMenu() {
         setOpen(true)
       }
     }
-    const onOpen = () => setOpen(true)
     addEventListener('keydown', onKey)
-    addEventListener('opencommand', onOpen)
     return () => {
       removeEventListener('keydown', onKey)
-      removeEventListener('opencommand', onOpen)
     }
   }, [])
 
@@ -54,13 +44,9 @@ export default function CommandMenu() {
   }, [open])
 
   const items = useMemo(() => {
-    const github = socials.find((s) => s.platform === 'GitHub')?.url
     return [
-      { group: 'Pages', label: 'Home', run: () => go('/') },
-      { group: 'Pages', label: 'Work', run: () => go('/projects') },
-      { group: 'Pages', label: 'About', run: () => go('/about') },
-      { group: 'Pages', label: 'Resume', run: () => go('/resume') },
-      ...projects.map((p) => ({ group: 'Projects', label: p.title, hint: p.status, icon: <AppIcon p={p} size={18} />, run: () => go(`/projects/${p.slug}`) })),
+      ...PAGES.map(([label, to]) => ({ group: 'Pages', label, run: () => navigate(to) })),
+      ...projects.map((p) => ({ group: 'Projects', label: p.title, hint: p.kind, icon: <AppIcon p={p} size={18} />, run: () => navigate(`/projects/${p.slug}`) })),
       {
         group: 'Actions',
         label: 'Copy email address',
@@ -70,7 +56,9 @@ export default function CommandMenu() {
       },
       { group: 'Actions', label: 'Toggle theme', run: toggleTheme },
       { group: 'Actions', label: isAmbientOn() ? 'Turn ambient music off' : 'Play ambient music', run: toggleAmbient },
-      { group: 'Actions', label: 'Open GitHub', hint: profile.name, run: () => window.open(github, '_blank', 'noopener') },
+      { group: 'Actions', label: 'Play the car game', run: () => openLink(carGame) },
+      { group: 'Links', label: 'GitHub', hint: code.github.username, run: () => openLink(code.github.url) },
+      ...socials.map((s) => ({ group: 'Links', label: s.platform, hint: s.handle, run: () => openLink(s.url) })),
     ]
   }, [open])
 
@@ -83,8 +71,10 @@ export default function CommandMenu() {
   }
 
   const onKeyDown = (e) => {
-    if (e.key === 'Escape') setOpen(false)
-    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (e.key === 'Escape') {
+      e.preventDefault() // the page behind also listens for Escape
+      setOpen(false)
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
       const n = shown.length
       const next = (active + (e.key === 'ArrowDown' ? 1 : -1) + n) % Math.max(n, 1)
@@ -115,7 +105,7 @@ export default function CommandMenu() {
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
           >
             <div className="flex items-center gap-3 border-b border-line px-4">
-              <span className="text-muted">{Icons.search}</span>
+              <span className="text-muted"><SearchIcon /></span>
               <input
                 ref={input}
                 value={q}

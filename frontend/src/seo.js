@@ -19,7 +19,7 @@ export function renderHead() {
     address: { '@type': 'PostalAddress', addressLocality: profile.location },
     worksFor: profile.now.map((n) => ({ '@type': 'Organization', name: n.org, ...(n.url && { url: n.url }) })),
     alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
-    sameAs: [...socials.map((s) => s.url), yap?.website].filter(Boolean),
+    sameAs: [...socials.map((s) => s.url), yap?.site?.url].filter(Boolean),
   }
   const meta = [
     ['name', 'description', seo.description],
