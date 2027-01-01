@@ -1,4 +1,3 @@
-Currently revamping this site. 
 # Dewashish Lambore — portfolio
 
 My personal site is a 3D extension board. Each plug is a section. *From India, for the world.*
