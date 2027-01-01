@@ -44,6 +44,7 @@ export function attachPointer(canvas, board, { sound, onPick }) {
     moved = Math.max(moved, Math.hypot(e.clientX - start.x, e.clientY - start.y))
     if (moved < TAP) return
     if (held === 'car') {
+      if (car.mode !== 'roll') return up(e) // it has left the board
       car.held = true
       car.aim = start.car + spot(e.clientX, e.clientY, 0).x - start.zero
       canvas.classList.add('drag')
