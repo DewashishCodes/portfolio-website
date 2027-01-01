@@ -1,3 +1,4 @@
+Currently revamping this site. 
 # Dewashish Lambore — portfolio
 
 My personal site: a calm, single-column portfolio showing what I've built, how I work, and where I'm headed. *From India, for the world.*
