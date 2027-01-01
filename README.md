@@ -55,13 +55,13 @@ Code: `frontend/functions/api/*` (routes), `frontend/server/lib.js` (shared help
 
 ## Deploying
 
-Hosted on Cloudflare Pages (project `dewashish-portfolio`, D1 database `portfolio`):
+Hosted on Cloudflare Pages (project `heydewashish`, D1 database `portfolio`):
 
 ```bash
 cd frontend
 npx wrangler login        # once
 npm run deploy            # build + upload
-npx wrangler pages secret put GITHUB_TOKEN --project-name dewashish-portfolio   # once
+npx wrangler pages secret put GITHUB_TOKEN --project-name heydewashish   # once
 npx wrangler d1 execute portfolio --file schema.sql --remote                     # once, or after schema changes
 ```
 
