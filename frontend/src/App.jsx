@@ -13,7 +13,7 @@ import Social from './sections/Social'
 import Time from './sections/Time'
 import Work from './sections/Work'
 import Yap from './sections/Yap'
-import { Link, navigate, usePath } from './ui'
+import { IndiaFlag, Link, navigate, usePath } from './ui'
 
 const { profile, projects, hero, seo } = content
 const PAGES = {
@@ -50,6 +50,7 @@ export default function App() {
         {/* Always mounted: the board measures it to know how much room it has. */}
         <header id="hero" inert={home ? undefined : ''}>
           <h1>I’m <Link to="/about">{profile.name.split(' ')[0]}</Link>.<br />{hero.line}</h1>
+          <p><IndiaFlag />{hero.from}</p>
         </header>
         <a className="pill" href={profile.resumeUrl} target="_blank" rel="noreferrer">Resume</a>
         {!home && !project && (
