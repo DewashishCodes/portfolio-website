@@ -62,6 +62,18 @@ The watch shows the real time in India, and the screen on the Code plug shows my
 
 Also on the site: [Tokenmeter](https://github.com/DewashishCodes/tokenmeter) and [BharatPrivacyPrint](https://github.com/DewashishCodes/BharatPrivacyPrint).
 
+## Keyboard and accessibility
+
+| Key | Action |
+| --- | --- |
+| `Ctrl` `K`, `⌘` `K` or `/` | Open the command menu: pages, projects, theme, music and links |
+| `↑` `↓` `Enter` | Move and choose in the menu |
+| `Esc` | Step back: project, then Work, then the board |
+
+- **No WebGL?** Plain links take the board's place. Screen readers and keyboards always get those links.
+- **Reduced motion** is respected: no cursor tilt, no car jumps, no autoplaying clips.
+- **Sound** never plays before you touch the page. The ambient music is off until you turn it on, and is generated in the browser rather than played from a file.
+
 ## Stack
 
 | Part | Tech |
