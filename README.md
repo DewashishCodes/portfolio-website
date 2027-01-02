@@ -33,12 +33,20 @@ It is drawn live with three.js, and everything on it does something:
 
 The watch shows the real time in India, and the screen on the Code plug shows my recent GitHub activity.
 
-## What's inside
+## Pages
 
-- **Work**: seven featured projects, each with its own page: problem, build, how it works, proof and links to demos on YouTube and X.
-- **Social**, **Time** (Pune clock and the year in dots), **Code** (GitHub calendar and LeetCode), **Yap** (a talk-to-text demo).
-- **The board**: plugs pull out of their sockets, the red switch is the dark mode, the spare socket emails me, and the toy car opens a game or jumps off the end when flicked hard.
-- **Extras**: ⌘K / `/` command menu, generative ambient music, visitor counter, resume and 404 pages. Without WebGL, plain links replace the board.
+| Work | A project |
+| --- | --- |
+| ![Work page: a list of seven projects with a preview of the selected one](docs/work.webp) | ![Yap project page with its pitch, demo links, numbers and story](docs/project.webp) |
+| **Code, in the dark** | **Home, on a phone** |
+| ![Code page: a year of GitHub contributions and LeetCode counts](docs/code.webp) | <p align="center"><img src="docs/phone.webp" alt="Home page on a phone, where the board becomes a tall panel" width="200"></p> |
+
+- **Work**: seven featured projects, each with the problem, what I built, how it works and numbers to back it up.
+- **Social**: where to find me.
+- **Time**: the clock in Pune, and the year as one dot per day.
+- **Code**: GitHub contributions and LeetCode counts.
+- **Yap**: what you say, next to what [Yap](https://tryyap.web.app/) types.
+- **About** and **Resume**: click my name, or the button in the corner.
 
 ## Stack
 
