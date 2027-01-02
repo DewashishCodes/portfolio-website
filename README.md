@@ -74,15 +74,33 @@ Also on the site: [Tokenmeter](https://github.com/DewashishCodes/tokenmeter) and
 - **Reduced motion** is respected: no cursor tilt, no car jumps, no autoplaying clips.
 - **Sound** never plays before you touch the page. The ambient music is off until you turn it on, and is generated in the browser rather than played from a file.
 
-## Stack
+## How it works
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    Content[content.json] --> App[React pages]
+    App <--> Board[three.js board]
+  end
+  App -->|/api| Functions[Cloudflare Pages Functions]
+  Functions <--> D1[(D1: 6 h cache, visit count)]
+  Functions --> GitHub
+  Functions --> LeetCode
+```
 
 | Part | Tech |
 | --- | --- |
-| Frontend | Vite 6, React 18, three.js, Tailwind CSS v4, framer-motion |
-| Backend | Cloudflare Pages Functions (GitHub and LeetCode proxies), D1 (visitor counter, 6 h cache) |
-| Content | One file: `frontend/src/content/content.json` |
+| Frontend | React 18, Vite 6, Tailwind CSS 4, Framer Motion |
+| 3D | Plain three.js, loaded as a separate chunk |
+| Backend | Cloudflare Pages Functions and D1 |
+| Hosting | Cloudflare Pages |
 
-Code map: `src/board/` is the 3D scene in plain three.js, `src/PlugBoard.jsx` connects it to React, `src/sections/` holds the pages.
+A few choices worth knowing:
+
+- **The site never waits for the API.** It starts with the numbers saved in `content.json` and swaps in live ones if they arrive.
+- **The board stays mounted** while pages change, so it moves to the dock instead of reloading.
+- **The car's physics don't know about three.js**, so they are tested in plain Node.
+- **The router is a few lines** in `src/ui.jsx`. Seven pages and the project pages don't need a library.
 
 ## Run locally
 
