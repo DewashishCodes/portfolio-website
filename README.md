@@ -194,14 +194,17 @@ Projects appear in the order they are listed. Every project needs a `cover`, unl
 
 ## API
 
-| Route | Description |
+| Route | Returns |
 | --- | --- |
-| `GET /api/github/contributions` | Contribution calendar and streaks |
-| `GET /api/leetcode` | Solved counts and active days |
-| `GET /api/github/repos?names=owner/repo,...` | Stars, forks, language, last push |
-| `POST /api/visit` / `GET /api/visits` | Visitor counter |
+| `GET /api/github/contributions` | Contribution calendar, streaks, public repos, stars and followers |
+| `GET /api/github/repos?names=owner/repo,...` | Stars, forks, language and last push, for up to 20 repos |
+| `GET /api/leetcode` | Solved counts by difficulty, and active days |
+| `GET /api/visits` | Visitor count |
+| `POST /api/visit` | Counts a visit and returns the new total |
 
-Code: `frontend/functions/api/*` (routes), `frontend/server/lib.js` (shared helpers), `frontend/schema.sql` (D1 tables). Tests: `npm test`.
+- **Caching**: GitHub and LeetCode replies are kept in D1 for 6 hours.
+- **Errors**: `422` for bad repo names, `429` after 20 visits an hour from one address, `502` if GitHub or LeetCode fails, `503` if `GITHUB_TOKEN` is missing.
+- **Privacy**: the visitor counter stores a hash of the IP address, never the address itself. Hashes older than an hour are deleted at the next counted visit.
 
 ## Deploying
 
