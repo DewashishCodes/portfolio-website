@@ -160,6 +160,21 @@ npm run build && npm run api
 
 It runs on port 8788, and the dev server passes `/api` requests to it.
 
+## Scripts and tests
+
+Run these from `frontend/`:
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on port 5173 |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve that build, without the API |
+| `npm run api` | Serve that build with the API, on port 8788 |
+| `npm test` | Run the tests |
+| `npm run deploy` | Build and publish to Cloudflare Pages |
+
+The tests are plain Node scripts with no framework. They cover the API helpers, the contribution levels and the car's physics.
+
 ## Editing content
 
 Everything shown on the site lives in `frontend/src/content/content.json`. Project media is in `frontend/public/media`.
