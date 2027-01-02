@@ -231,4 +231,6 @@ Pages serves `index.html` for unknown paths, so links like `/projects/yap` open 
 
 ## Credits
 
-See [CREDITS.md](CREDITS.md).
+Built by [Dewashish Lambore](https://heydewashish.pages.dev) in Pune, India. The mascot, screenshots and demo clips are my own. Fonts, tech logos and three.js are listed with their licences in [CREDITS.md](CREDITS.md).
+
+Got an idea? Plug it into the spare socket, or [find me on LinkedIn](https://www.linkedin.com/in/dewashish-lambore-927048318/).
