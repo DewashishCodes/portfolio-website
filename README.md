@@ -48,6 +48,20 @@ The watch shows the real time in India, and the screen on the Code plug shows my
 - **Yap**: what you say, next to what [Yap](https://tryyap.web.app/) types.
 - **About** and **Resume**: click my name, or the button in the corner.
 
+## Projects on the board
+
+| Project | What it does | Links |
+| --- | --- | --- |
+| **Yap** | Voice keyboard for India: speak Hinglish or an Indian language, get clean text in any app | [Story](https://heydewashish.pages.dev/projects/yap) · [Demo](https://tryyap.web.app/) |
+| **Clawdford Market** | Gives an AI agent a budget it can't exceed, instead of a wallet it can lose | [Story](https://heydewashish.pages.dev/projects/clawdford) · [Code](https://github.com/DewashishCodes/clawdford-market-aevum) · [Site](https://clawdford-market.pages.dev) |
+| **Agent Office** | Coding agents plan, build, review and test your work; you merge from your phone | [Story](https://heydewashish.pages.dev/projects/agent-office) · [Code](https://github.com/DewashishCodes/agent-office) |
+| **Dolphin** | Memory for AI apps that lasts from one session to the next | [Story](https://heydewashish.pages.dev/projects/dolphin) · [Code](https://github.com/DewashishCodes/dolphin) |
+| **Janus** | An AI agent that recovers failed payments, with fixed rules that overrule the AI | [Story](https://heydewashish.pages.dev/projects/janus) · [Code](https://github.com/DewashishCodes/Janus) |
+| **Thahaka** | Records a stand-up set and shows which jokes landed | [Story](https://heydewashish.pages.dev/projects/thahaka) · [Code](https://github.com/DewashishCodes/thahaka) · [Try it](https://thahaka.dewashish-lambore.workers.dev) |
+| **Periphery** | Turns the edges of a Windows touchpad into volume, brightness and window controls | [Story](https://heydewashish.pages.dev/projects/periphery) · [Code](https://github.com/DewashishCodes/periphery) · [Download](https://github.com/DewashishCodes/periphery/releases/latest) |
+
+Also on the site: [Tokenmeter](https://github.com/DewashishCodes/tokenmeter) and [BharatPrivacyPrint](https://github.com/DewashishCodes/BharatPrivacyPrint).
+
 ## Stack
 
 | Part | Tech |
