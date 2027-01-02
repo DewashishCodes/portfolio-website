@@ -208,17 +208,26 @@ Projects appear in the order they are listed. Every project needs a `cover`, unl
 
 ## Deploying
 
-Hosted on Cloudflare Pages (project `heydewashish`, D1 database `portfolio`):
+The site runs on Cloudflare Pages as `heydewashish`, with a D1 database called `portfolio`. Run these from `frontend/`.
+
+First time only:
 
 ```bash
-cd frontend
-npx wrangler login        # once
-npm run deploy            # build + upload
-npx wrangler pages secret put GITHUB_TOKEN --project-name heydewashish   # once
-npx wrangler d1 execute portfolio --file schema.sql --remote                     # once, or after schema changes
+npx wrangler login
+npx wrangler d1 execute portfolio --file schema.sql --remote
+npx wrangler pages secret put GITHUB_TOKEN --project-name heydewashish
 ```
 
-Pages serves `index.html` for unknown paths, so links like `/projects/yap` work.
+Every time after that:
+
+```bash
+npm test
+npm run deploy
+```
+
+Run the `d1 execute` line again if `schema.sql` changes. Deploying your own copy? Change the project name and database ID in `frontend/wrangler.toml`, and the address in `seo.url` in `content.json`.
+
+Pages serves `index.html` for unknown paths, so links like `/projects/yap` open directly.
 
 ## Credits
 
