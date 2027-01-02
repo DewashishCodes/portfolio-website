@@ -102,6 +102,29 @@ A few choices worth knowing:
 - **The car's physics don't know about three.js**, so they are tested in plain Node.
 - **The router is a few lines** in `src/ui.jsx`. Seven pages and the project pages don't need a library.
 
+## Code map
+
+```text
+frontend/
+├── src/
+│   ├── App.jsx            routes and page frame
+│   ├── PlugBoard.jsx      connects the 3D board to React, plus the plain links
+│   ├── CommandMenu.jsx    Ctrl K menu
+│   ├── live.js            live GitHub, LeetCode and visitor numbers
+│   ├── board/             the 3D scene, in plain three.js
+│   │   ├── index.js       layout, lights and the frame loop
+│   │   ├── plugs.js       every plug and its moving parts
+│   │   ├── cables.js      cables that swing
+│   │   ├── car.js         the toy car's physics
+│   │   └── pointer.js     hover, tap and drag
+│   ├── sections/          one file per page
+│   └── content/           content.json, all the text on the site
+├── functions/api/         API routes
+├── server/lib.js          helpers shared by the routes
+├── public/                images, clips, icons and the resume
+└── schema.sql             D1 tables
+```
+
 ## Run locally
 
 ```bash
