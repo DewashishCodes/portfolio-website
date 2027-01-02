@@ -127,22 +127,38 @@ frontend/
 
 ## Run locally
 
+You need Node.js 22 or newer.
+
 ```bash
-cd frontend
+git clone https://github.com/DewashishCodes/portfolio-website.git
+cd portfolio-website/frontend
 npm install
-npm run build && npm run api   # Pages Functions + D1 on :8788
-npm run dev                    # site on :5173, proxies /api to :8788
+npm run dev
 ```
 
-The first time, create the local database with `npx wrangler d1 execute portfolio --file schema.sql --local`.
+Open <http://localhost:5173>. This is enough for most work: without the API, the site uses its saved numbers.
 
-The site works without the API: it shows the GitHub and LeetCode numbers saved in `content.json`.
+### With the API
 
-### Secrets
+Create the local database once:
 
-| Where | Variable | Purpose |
-| --- | --- | --- |
-| `frontend/.dev.vars` (local) and Pages secrets (production) | `GITHUB_TOKEN` | Read-only token for the contributions graph and repo stats |
+```bash
+npx wrangler d1 execute portfolio --file schema.sql --local
+```
+
+For live GitHub numbers, put a read-only [GitHub token](https://github.com/settings/tokens) in `frontend/.dev.vars`. Git ignores this file.
+
+```ini
+GITHUB_TOKEN=your_token
+```
+
+Then run the API next to `npm run dev`, in a second terminal:
+
+```bash
+npm run build && npm run api
+```
+
+It runs on port 8788, and the dev server passes `/api` requests to it.
 
 ## Editing content
 
