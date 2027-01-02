@@ -177,7 +177,20 @@ The tests are plain Node scripts with no framework. They cover the API helpers, 
 
 ## Editing content
 
-Everything shown on the site lives in `frontend/src/content/content.json`. Project media is in `frontend/public/media`.
+Almost all the text on the site lives in [`content.json`](frontend/src/content/content.json). To add a project, add an entry to `projects`:
+
+| Field | Meaning |
+| --- | --- |
+| `slug` | The page address: `/projects/<slug>` |
+| `title`, `kind`, `pitch` | Name, short label and one-line summary |
+| `featured` | `true` puts it in the main Work list, `false` under "Also" |
+| `cover`, `clip` | Screenshot and optional demo video, from `public/media` |
+| `icon`, `color` | Logo for the command menu; without one, the first letter on this colour |
+| `site`, `github`, `youtube`, `x` | Links; leave one empty to hide its button (`null` for `site`) |
+| `proof` | Three numbers, each with a `value` and a `label` |
+| `problem`, `built`, `how`, `stack`, `note` | The story on the project page |
+
+Projects appear in the order they are listed. Every project needs a `cover`, unless it has a diagram set up in `src/Cover.jsx`.
 
 ## API
 
