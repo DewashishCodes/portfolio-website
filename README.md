@@ -1,6 +1,21 @@
-# Dewashish Lambore — portfolio
+<div align="center">
 
-My personal site is a 3D extension board. Each plug is a section. *From India, for the world.*
+# Dewashish Lambore
+
+**My portfolio is a 3D extension board. Every plug is a section.**
+
+[**heydewashish.pages.dev**](https://heydewashish.pages.dev) · [Work](https://heydewashish.pages.dev/projects) · [Resume](https://heydewashish.pages.dev/resume) · [LinkedIn](https://www.linkedin.com/in/dewashish-lambore-927048318/) · [X](https://x.com/DewashishHL)
+
+<a href="https://heydewashish.pages.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark.webp">
+    <img src="docs/home-light.webp" alt="The home page: a 3D extension board with plugs for Work, Social, Time, Code and Yap, a spare socket, a red switch and a toy car" width="100%">
+  </picture>
+</a>
+
+<sub>Switch GitHub between light and dark and this picture changes too, like the red switch on the board.</sub>
+
+</div>
 
 ## What's inside
 
